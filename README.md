@@ -5,7 +5,7 @@
 **Landing page da Elevva, agência de marketing em João Pessoa (PB).**
 Estratégia, conteúdo, redes sociais e tráfego pago.
 
-[elavvagency.com](https://elavvagency.com)
+[elevvagency.com](https://www.elevvagency.com)
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -162,7 +162,7 @@ Quem ativa *reduzir movimento* no sistema vê o conteúdo completo, sem animaç�
 
 O site é publicado na **Vercel** com deploy contínuo:
 
-- cada push na branch `main` gera um deploy de produção em [elavvagency.com](https://elavvagency.com);
+- cada push na branch `main` gera um deploy de produção em [elevvagency.com](https://www.elevvagency.com);
 - pull requests e outras branches ganham uma URL de pré-visualização própria.
 
 A Vercel detecta o Astro sozinha (comando de build `npm run build`, pasta de saída `dist`).

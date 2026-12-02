@@ -8,9 +8,11 @@ const defaultWhatsappMessage = 'Olá, Elevva! Vim pelo site e quero conversar so
 
 export const site = {
   name: 'Elevva',
-  title: 'Elevva Agência de Marketing',
+  title: 'Elevva | Agência de Marketing em João Pessoa',
   description:
-    'Elevva, agência de marketing em João Pessoa, PB. Estratégia, conteúdo, redes sociais e tráfego pago.',
+    'Estratégia, conteúdo, redes sociais e tráfego pago para marcas que querem subir de nível. Agência de marketing em João Pessoa, PB.',
+  /** Imagem de compartilhamento (WhatsApp, Instagram, LinkedIn…), 1200×630, em public/. */
+  ogImage: { src: '/og.png', width: 1200, height: 630, alt: 'Elevva, agência de marketing em João Pessoa. Planeje. Conquiste. Eleve.' },
   tagline: 'estratégia que eleva',
   slogan: 'Planeje. Conquiste. Eleve.',
   city: 'João Pessoa',
