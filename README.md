@@ -103,4 +103,4 @@ Qualquer hospedagem de site estático serve. Comando de build `npm run build`, p
 - **Hospedagem comum (cPanel, FTP)**: rode `npm run build` e envie o conteúdo de `dist/`.
 
 O site está na Vercel, ligado ao repositório do GitHub: cada push na branch `main` publica sozinho.
-O domínio (`https://elevvaagency.com`) fica em `site`, no `astro.config.mjs`.
+O domínio (`https://elavvagency.com`) fica em `site`, no `astro.config.mjs`.
