@@ -1,18 +1,32 @@
 ---
-/** Tela de carregamento: o símbolo sobe, o contador vai a 100 e a cortina abre para cima. */
+/**
+ * Tela de carregamento: o símbolo da Elevva é uma janela que se enche como barra de progresso,
+ * o nome rola letra por letra e, no fim, o símbolo cresce até revelar o site.
+ */
 import { symbol } from '@/data/brand';
 import { site } from '@/data/site';
+
+// Símbolo em SVG para recortar a janela na máscara (preto = área vazada).
+const hole = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${symbol.viewBox}'><g fill='#000' stroke='#000' stroke-width='40' stroke-linejoin='round'><path d='${symbol.upper}'/><path d='${symbol.lower}'/></g></svg>`;
+const holeUrl = `url("data:image/svg+xml,${encodeURIComponent(hole)}")`;
 ---
 
-<div class="loader" aria-hidden="true" data-loader>
-  <svg class="mark" viewBox={symbol.viewBox}>
-    <path class="upper" d={symbol.upper} data-loader-mark></path>
-    <path class="lower" d={symbol.lower} data-loader-mark></path>
-  </svg>
-  <div class="foot">
-    <p>{site.name}<br />{site.tagline}</p>
-    <span class="count" data-loader-count>000</span>
-  </div>
+<div class="loader" aria-hidden="true" data-loader style={`--hole: ${holeUrl}`}>
+  <div class="track" data-loader-track></div>
+  <div class="fill" data-loader-fill></div>
+  <div class="mask" data-loader-mask></div>
+  <p class="word" data-loader-word>
+    {
+      [...site.name].map((ch) => (
+        <span class="ch">
+          <span class="roll" data-loader-roll>
+            <span>{ch}</span>
+            <span class="dup">{ch}</span>
+          </span>
+        </span>
+      ))
+    }
+  </p>
 </div>
 
 <style>
@@ -21,32 +35,39 @@ import { site } from '@/data/site';
     position: fixed;
     inset: 0;
     z-index: 100;
-    place-items: center;
-    background: var(--blue);
-    color: var(--off);
+    pointer-events: none;
     /* Se o JavaScript falhar, a tela some sozinha. */
     animation: loader-failsafe 0.4s 7s forwards;
   }
-  :global(html.pre) .loader { display: grid; }
+  :global(html.pre) .loader { display: block; }
   @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
-  .mark { width: clamp(70px, 8vw, 104px); overflow: visible; }
-  .mark path { stroke-width: 40; stroke-linejoin: round; }
-  .upper { fill: var(--lav); stroke: var(--lav); }
-  .lower { fill: var(--purple); stroke: var(--purple); }
-  .foot {
+
+  .track, .fill, .mask { position: absolute; inset: 0; }
+  .track { background: #1a1f45; }
+  .fill { background: var(--off); transform: scaleX(0.2); transform-origin: left; }
+
+  /* Fundo azul com o símbolo vazado no centro. */
+  .mask {
+    background: var(--blue);
+    will-change: transform;
+    -webkit-mask: linear-gradient(#000 0 0), var(--hole) center / clamp(150px, 40vw, 520px) no-repeat;
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0), var(--hole) center / clamp(150px, 40vw, 520px) no-repeat;
+    mask-composite: exclude;
+  }
+
+  .word {
     position: absolute;
-    left: var(--g);
-    right: var(--g);
-    bottom: var(--g);
+    inset: 0;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    mix-blend-mode: difference;
+    font: 500 clamp(40px, 6vw, 72px)/1 var(--font-display);
+    letter-spacing: -0.03em;
   }
-  .foot p { font: 500 13px/1.4 var(--font-text); color: rgba(248, 247, 244, 0.7); }
-  .count {
-    font: 300 clamp(56px, 10vw, 150px)/0.8 var(--font-display);
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
+  .ch { position: relative; display: inline-block; overflow: clip; }
+  .roll { position: relative; display: inline-block; }
+  .dup { position: absolute; inset: 0; transform: translateY(100%); }
 </style>
