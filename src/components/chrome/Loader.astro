@@ -1,6 +1,6 @@
 ---
 /**
- * Tela de carregamento: o símbolo da Elevva é uma janela que se enche como barra de progresso,
+ * Tela de carregamento: o símbolo da Elevva é uma janela que se enche de roxo como barra de progresso,
  * o nome rola letra por letra e, no fim, o símbolo cresce até revelar o site.
  */
 import { symbol } from '@/data/brand';
@@ -44,7 +44,7 @@ const holeUrl = `url("data:image/svg+xml,${encodeURIComponent(hole)}")`;
 
   .track, .fill, .mask { position: absolute; inset: 0; }
   .track { background: #1a1f45; }
-  .fill { background: var(--off); transform: scaleX(0.2); transform-origin: left; }
+  .fill { background: var(--purple); transform: scaleX(0.2); transform-origin: left; }
 
   /* Fundo azul com o símbolo vazado no centro. */
   .mask {
@@ -62,8 +62,7 @@ const holeUrl = `url("data:image/svg+xml,${encodeURIComponent(hole)}")`;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #fff;
-    mix-blend-mode: difference;
+    color: var(--off);
     font: 500 clamp(40px, 6vw, 72px)/1 var(--font-display);
     letter-spacing: -0.03em;
   }
