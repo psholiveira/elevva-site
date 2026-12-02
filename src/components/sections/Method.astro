@@ -1,0 +1,77 @@
+---
+/** Método em três painéis que se empilham ao rolar. A escada de setas mostra a etapa. */
+import Icon from '@/components/ui/Icon.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { method } from '@/data/content';
+
+const total = method.steps.length;
+---
+
+<section id="metodo" class="method" data-sec="Método" data-tone="light">
+  <div class="cols head">
+    <div><Tag>Método</Tag><h2 class="big" data-reveal>{method.title}</h2></div>
+    <p class="lead" data-rise>{method.lead}</p>
+  </div>
+  <div>
+    {
+      method.steps.map((s, i) => (
+        <article class:list={['step', s.theme]} data-tone={s.theme === 'lavender' ? 'light' : 'dark'} data-step>
+          <div class="panel" data-step-panel>
+            <div class="top">
+              <span class="ladder" aria-hidden="true">
+                {Array.from({ length: total }, (_, k) => (
+                  <Icon name="chev1" class={total - k <= i + 1 ? 'on' : undefined} />
+                ))}
+              </span>
+              <p>Etapa {i + 1} de {total}</p>
+            </div>
+            <h3 class="word" data-step-word>{s.word}</h3>
+            <div class="bottom">
+              <p class="text">{s.text}</p>
+              <ul class="list">
+                {s.deliverables.map((d) => (<li><span>{d.name}</span><span>{d.detail}</span></li>))}
+              </ul>
+            </div>
+            {i < total - 1 && <div class="dim" data-step-dim />}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .method { padding-top: clamp(88px, 10vw, 170px); }
+  .head { padding: 0 var(--g); }
+  .step { position: sticky; top: 0; height: 100svh; min-height: 620px; }
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    padding: clamp(60px, 5vw, 72px) var(--g) clamp(22px, 3vw, 44px);
+    overflow: hidden;
+    border-radius: 22px 22px 0 0;
+    transform-origin: 50% 0;
+  }
+  .blue .panel { background: var(--blue); color: var(--off); }
+  .purple .panel { background: var(--purple); color: var(--off); }
+  .lavender .panel { background: var(--lav); color: var(--blue); }
+  .top { display: flex; align-items: flex-start; gap: 18px; font-size: 14px; font-weight: 600; }
+  .top p { padding-top: 4px; }
+  .ladder { display: grid; gap: 3px; width: 46px; }
+  .ladder :global(svg) { width: 46px; height: 28px; --cf: transparent; --cs: currentColor; opacity: 0.55; }
+  .ladder :global(svg.on) { --cf: currentColor; opacity: 1; }
+  .word { align-self: center; margin-left: -0.04em; font: 500 clamp(76px, 15.5vw, 260px)/0.86 var(--font-display); letter-spacing: -0.055em; }
+  .bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); align-items: end; }
+  .text { max-width: 30ch; font: 400 clamp(19px, 1.7vw, 26px)/1.3 var(--font-display); letter-spacing: -0.01em; }
+  .list { justify-self: end; width: min(100%, 420px); }
+  li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: 14.5px; }
+  li span:last-child { opacity: 0.6; }
+  .dim { position: absolute; inset: 0; background: #05061a; opacity: 0; pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .bottom { grid-template-columns: minmax(0, 1fr); }
+    .list { justify-self: start; }
+  }
+</style>

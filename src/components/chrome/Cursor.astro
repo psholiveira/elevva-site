@@ -1,0 +1,26 @@
+---
+/** Bolha que segue o mouse sobre fotos e vídeos clicáveis (só em telas com mouse). */
+---
+
+<div class="cursor" aria-hidden="true" data-cursor-dot><span>Ver</span></div>
+
+<style>
+  .cursor { position: fixed; left: 0; top: 0; z-index: 80; display: none; pointer-events: none; }
+  span {
+    position: absolute;
+    left: -46px;
+    top: -46px;
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: var(--off);
+    font: 600 13px var(--font-text);
+    transform: scale(0);
+    transition: transform 0.45s var(--out);
+  }
+  .cursor.on span { transform: scale(1); }
+  @media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
+</style>

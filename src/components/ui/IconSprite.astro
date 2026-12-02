@@ -1,0 +1,14 @@
+---
+/** Símbolos SVG reutilizados pelo site via <Icon name="..." />. Incluído uma vez no layout. */
+import { symbol } from '@/data/brand';
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="chev" viewBox={symbol.viewBox}>
+    <path style="fill:var(--c1,currentColor);stroke:var(--c1,currentColor)" stroke-width="40" stroke-linejoin="round" d={symbol.upper}></path>
+    <path style="fill:var(--c2,currentColor);stroke:var(--c2,currentColor)" stroke-width="40" stroke-linejoin="round" d={symbol.lower}></path>
+  </symbol>
+  <symbol id="chev1" viewBox={symbol.singleViewBox}>
+    <path style="fill:var(--cf,currentColor);stroke:var(--cs,currentColor)" stroke-width="44" stroke-linejoin="round" d={symbol.upper}></path>
+  </symbol>
+</svg>

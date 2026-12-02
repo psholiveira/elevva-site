@@ -1,0 +1,36 @@
+---
+/**
+ * Logo Elevva em tamanho de tela. As letras e as setas são caminhos separados para animar.
+ * Cada uso precisa de um `id` único (vira o id do recorte SVG).
+ */
+import { wordmark } from '@/data/brand';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+const clipId = `wm-clip-${id}`;
+---
+
+<svg class:list={['wm', className]} viewBox={wordmark.viewBox} role="img" aria-label="Elevva" data-wordmark>
+  <defs>
+    <clipPath id={clipId}>
+      <rect x={wordmark.clip.x} y={wordmark.clip.y} width={wordmark.clip.width} height={wordmark.clip.height}></rect>
+    </clipPath>
+  </defs>
+  <g clip-path={`url(#${clipId})`}>
+    {wordmark.letters.map((d) => <path class="letter" d={d} data-wm-letter></path>)}
+    <path class="chev lower" d={wordmark.chevronLower} data-wm-chevron></path>
+    <path class="chev upper" d={wordmark.chevronUpper} data-wm-chevron></path>
+  </g>
+</svg>
+
+<style>
+  .wm { display: block; width: 100%; height: auto; overflow: visible; }
+  .letter { fill: var(--off); }
+  .chev { stroke-width: 22.4; stroke-linejoin: round; }
+  .lower { fill: var(--purple); stroke: var(--purple); }
+  .upper { fill: var(--lav); stroke: var(--lav); }
+</style>

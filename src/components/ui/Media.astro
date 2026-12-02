@@ -1,0 +1,80 @@
+---
+/**
+ * Foto ou vídeo com recorte, leve parallax e zoom no hover.
+ * - Fotos passam pelo otimizador do Astro (WebP em vários tamanhos).
+ * - Vídeos tocam mudos e em loop quando aparecem na tela.
+ * - Com `openable`, um clique abre a mídia em tela cheia (vídeo com som).
+ */
+import { Image, getImage } from 'astro:assets';
+import type { MediaItem } from '@/data/media';
+
+interface Props {
+  item: MediaItem;
+  class?: string;
+  openable?: boolean;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { item, class: className, openable = false, sizes = '(max-width: 760px) 100vw, 50vw', eager = false } = Astro.props;
+
+const isPhoto = item.kind === 'photo';
+const full = isPhoto && openable ? await getImage({ src: item.src, width: 1600, format: 'webp' }) : null;
+const playable = !isPhoto && openable && item.hasSound;
+const cursor = full ? 'Ampliar' : playable ? 'Assistir' : undefined;
+---
+
+<figure
+  class:list={['media', className]}
+  data-media
+  data-view={full?.src}
+  data-play={playable ? item.src : undefined}
+  data-cursor={cursor}
+  data-alt={full ? item.alt : undefined}
+  tabindex={cursor ? 0 : undefined}
+  role={cursor ? 'button' : undefined}
+  aria-label={cursor ? `${cursor}: ${item.alt}` : undefined}
+>
+  <div class="zoom">
+    {
+      item.kind === 'photo' ? (
+        <Image
+          src={item.src}
+          alt={item.alt}
+          widths={[480, 800, 1200, 1400]}
+          sizes={sizes}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ) : (
+        <video
+          src={item.src}
+          poster={item.poster}
+          muted
+          loop
+          playsinline
+          preload={eager ? 'auto' : 'none'}
+          aria-label={item.alt}
+          data-autoplay
+        />
+      )
+    }
+  </div>
+</figure>
+
+<style>
+  .media { position: relative; overflow: hidden; margin: 0; background: #1b1f3d; }
+  .zoom { position: absolute; inset: 0; transition: transform 1.4s var(--out); }
+  .media:hover .zoom { transform: scale(1.035); }
+  /* 116% de altura dá folga para o parallax sem mostrar bordas. */
+  .zoom :global(img),
+  .zoom :global(video) {
+    position: absolute;
+    left: 0;
+    top: -8%;
+    width: 100%;
+    height: 116%;
+    max-width: none;
+    object-fit: cover;
+  }
+</style>

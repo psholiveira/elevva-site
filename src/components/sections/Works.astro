@@ -1,0 +1,102 @@
+---
+/** Grade de trabalhos 50/50, alternando o lado da mídia a cada linha. */
+import Media from '@/components/ui/Media.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { works } from '@/data/content';
+import { contact } from '@/data/site';
+---
+
+<section id="trabalhos" class="works" data-sec="Trabalhos" data-tone="light">
+  <div class="cols head">
+    <div><Tag>Trabalhos</Tag><h2 class="big" data-reveal>{works.title}</h2></div>
+    <p class="lead" data-rise>{works.lead}</p>
+  </div>
+  <div>
+    {
+      works.items.map((w) => {
+        const withSound = w.media.kind === 'video' && w.media.hasSound;
+        return (
+          <article class="work">
+            <Media item={w.media} class="work-media" openable />
+            <div class="info">
+              <p class="year">{w.year}</p>
+              <div>
+                <h3>{w.title}</h3>
+                <p class="tags">{w.tags}</p>
+                <p class="desc">{w.description}</p>
+                {withSound && (
+                  <button class="play" type="button" data-play={w.media.kind === 'video' ? w.media.src : undefined}>
+                    <i>▶</i>Assistir com som
+                  </button>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+  <a class="more" href={contact.instagram.url} target="_blank" rel="noopener"><span>Veja mais no Instagram</span><span aria-hidden="true">↗</span></a>
+</section>
+
+<style>
+  .works { padding-top: clamp(40px, 4vw, 70px); }
+  .head { padding: 0 var(--g); }
+  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-media { aspect-ratio: 1 / 1.02; }
+  .work:nth-child(even) .work-media { order: 2; }
+  .info { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: var(--g); }
+  .work:nth-child(even) .info { align-items: flex-end; text-align: right; }
+  .year { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  h3 { font: 500 clamp(19px, 1.7vw, 26px)/1.2 var(--font-display); letter-spacing: -0.015em; }
+  .tags { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .desc { max-width: 38ch; margin-top: 14px; font-size: 15px; color: var(--body); }
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-top: 18px;
+    padding: 0 18px 0 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .play i {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--off);
+    font-size: 10px;
+    font-style: normal;
+  }
+  .play:hover { background: var(--blue); border-color: var(--blue); color: var(--off); }
+  .play:hover i { background: var(--purple); }
+  .more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--g);
+    padding: clamp(26px, 3vw, 44px) var(--g);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font: 400 clamp(26px, 3.4vw, 52px)/1.05 var(--font-display);
+    letter-spacing: -0.03em;
+    transition: background 0.5s, color 0.5s;
+  }
+  .more:hover { background: var(--purple); color: var(--off); }
+  .more span:last-child { transition: transform 0.5s var(--out); }
+  .more:hover span:last-child { transform: translate(6px, -6px); }
+
+  @media (max-width: 760px) {
+    .work { grid-template-columns: minmax(0, 1fr); }
+    .work-media, .work:nth-child(even) .work-media { order: 0; aspect-ratio: 4 / 5; }
+    .info { gap: 10px; padding: 18px var(--g) 48px; }
+    .work:nth-child(even) .info { align-items: flex-start; text-align: left; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/** Marca no canto esquerdo e, à direita, redes + relógio de João Pessoa. A cor acompanha o fundo. */
+import Icon from '@/components/ui/Icon.astro';
+import { contact, site } from '@/data/site';
+---
+
+<a class="brand" href="#inicio" aria-label={`${site.name}, voltar ao início`}><Icon name="chev" /><span>{site.name}</span></a>
+<div class="crow">
+  <nav aria-label="Redes">
+    <a href={contact.instagram.url} target="_blank" rel="noopener">Ig.</a>
+    <a href={contact.whatsapp.url} target="_blank" rel="noopener">Wa.</a>
+  </nav>
+  <p><span class="city">{site.city}</span><time data-clock>--:--:--</time></p>
+</div>
+
+<style>
+  .brand,
+  .crow {
+    position: fixed;
+    top: 14px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    color: var(--off);
+    font: 600 13px var(--font-text);
+    transition: color 0.35s;
+  }
+  .brand { left: var(--g); gap: 10px; }
+  .brand :global(svg) { width: 20px; height: 18px; --c1: var(--lav); --c2: currentColor; }
+  .crow { right: var(--g); gap: 28px; }
+  :global(html.tone-light) .brand,
+  :global(html.tone-light) .crow { color: var(--blue); }
+  :global(html.tone-light) .brand :global(svg) { --c1: var(--purple); }
+  nav { display: flex; gap: 14px; }
+  nav a:hover { text-decoration: underline; }
+  time { margin-left: 10px; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 760px) {
+    .crow { gap: 14px; }
+    .city { display: none; }
+  }
+  @media (max-width: 420px) {
+    .brand span { display: none; }
+  }
+</style>

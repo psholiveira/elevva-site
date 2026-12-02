@@ -1,0 +1,39 @@
+---
+import Media from '@/components/ui/Media.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { studio } from '@/data/content';
+---
+
+<section id="estudio" class="studio" data-sec="Estúdio" data-tone="light">
+  <div class="cols">
+    <Media item={studio.media} class="photo" openable />
+    <div class="text">
+      <Tag>Estúdio</Tag>
+      <h2 class="big indent" data-words>{studio.statement}</h2>
+      <div class="body" data-rise>{studio.paragraphs.map((p) => <p>{p}</p>)}</div>
+      <dl class="facts" data-rise>
+        {studio.facts.map((f) => (<div><dt>{f.term}</dt><dd>{f.value}</dd></div>))}
+      </dl>
+      <p class="cap">{studio.caption}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio { padding: clamp(88px, 12vw, 190px) var(--g) clamp(72px, 9vw, 140px); }
+  .cols { align-items: start; }
+  .photo { position: sticky; top: var(--g); aspect-ratio: 4 / 5; }
+  .text { max-width: 760px; padding-left: clamp(0px, 3vw, 56px); }
+  .body { display: grid; gap: 16px; max-width: 420px; margin: 44px 0 0 22%; font-size: 15.5px; color: var(--body); }
+  .facts { margin: 56px 0 0 22%; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  dt { color: var(--mute); }
+  .cap { margin: 16px 0 0 22%; font-size: 13px; color: var(--mute); }
+
+  @media (max-width: 760px) {
+    .cols { display: flex; flex-direction: column; }
+    .photo { position: relative; top: 0; order: 2; width: 100%; margin-top: 48px; }
+    .text { padding: 0; }
+    .body, .facts, .cap { margin-left: 0; }
+  }
+</style>

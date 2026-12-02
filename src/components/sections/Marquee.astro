@@ -1,0 +1,32 @@
+---
+/** Faixa roxa com o slogan rolando. A velocidade reage à rolagem da página. */
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/data/site';
+
+const words = site.slogan.split(' ');
+const groups = Array.from({ length: 4 });
+---
+
+<div class="mq" role="img" aria-label={site.slogan} data-tone="dark" data-marquee>
+  <div class="track" aria-hidden="true" data-marquee-track>
+    {groups.map(() => (<span class="group">{words.map((w) => (<>{w} <Icon name="chev" /> </>))}</span>))}
+  </div>
+</div>
+
+<style>
+  .mq { overflow: hidden; padding: clamp(18px, 2.2vw, 34px) 0; background: var(--purple); color: var(--off); }
+  .track {
+    display: flex;
+    width: max-content;
+    font: 500 clamp(56px, 10vw, 168px)/1.02 var(--font-display);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    animation: mq 42s linear infinite;
+    will-change: transform;
+  }
+  /* Com GSAP ativo, o movimento é controlado pelo script. */
+  :global(html.gs) .track { animation: none; }
+  .group { display: flex; align-items: center; gap: 0.32em; padding-right: 0.32em; }
+  .group :global(svg) { flex: none; width: 0.56em; height: 0.5em; --c1: var(--lav); --c2: var(--off); }
+  @keyframes mq { to { transform: translateX(-50%); } }
+</style>

@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Use em fundos escuros. */
+  light?: boolean;
+}
+
+const { light = false } = Astro.props;
+---
+
+<p class:list={['tag', { light }]}><i><Icon name="chev" /></i><slot /></p>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    font: 600 13px/1 var(--font-text);
+  }
+  i {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: rgba(11, 15, 42, 0.07);
+  }
+  i :global(svg) {
+    width: 12px;
+    height: 11px;
+    --c1: var(--purple);
+    --c2: var(--ink);
+  }
+  .light i { background: rgba(248, 247, 244, 0.12); }
+  .light i :global(svg) { --c2: var(--off); }
+</style>

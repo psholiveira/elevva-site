@@ -1,0 +1,133 @@
+---
+/** Contato: formulário que monta a mensagem e abre o WhatsApp, mais os canais diretos. */
+import Media from '@/components/ui/Media.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { contactSection } from '@/data/content';
+import { contact } from '@/data/site';
+---
+
+<section id="contato" class="contact" data-sec="Contato" data-tone="dark">
+  <div class="left">
+    <Tag light>Contato</Tag>
+    <h2 class="big indent title" data-reveal>{contactSection.title}</h2>
+    <form class="form" novalidate data-wa-form>
+      <div class="two">
+        <label class="field" for="f-nome">Seu nome<input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" /></label>
+        <label class="field" for="f-emp">Empresa ou @<input type="text" id="f-emp" name="empresa" autocomplete="organization" placeholder="Sua marca" /></label>
+      </div>
+      <fieldset>
+        <legend>Interesse</legend>
+        <div class="chips">
+          {contactSection.interests.map((i) => (
+            <label class="chip"><input type="checkbox" id={i.id} name="interesse" value={i.value} /><span>{i.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="field" for="f-msg">Mensagem<textarea id="f-msg" name="msg" rows="3" placeholder="Conte um pouco sobre sua marca e seu objetivo."></textarea></label>
+      <div class="go">
+        <a class="btn" href={contact.whatsapp.url} target="_blank" rel="noopener" data-wa-send>Enviar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        <small>Abre o WhatsApp com a mensagem pronta.</small>
+      </div>
+    </form>
+    <ul class="channels">
+      <li><span>WhatsApp</span><a href={contact.whatsapp.url} target="_blank" rel="noopener">{contact.whatsapp.display}</a><button class="pill" type="button" data-copy={contact.whatsapp.international}>Copiar</button></li>
+      <li><span>Instagram</span><a href={contact.instagram.url} target="_blank" rel="noopener">{contact.instagram.handle}</a><a class="pill" href={contact.instagram.url} target="_blank" rel="noopener">Abrir ↗</a></li>
+      <li><span>E-mail</span><a href={`mailto:${contact.email}`}>{contact.email}</a><button class="pill" type="button" data-copy={contact.email}>Copiar</button></li>
+    </ul>
+  </div>
+  <Media item={contactSection.media} class="photo" />
+</section>
+
+<style>
+  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--blue); color: var(--off); }
+  .left { padding: clamp(64px, 8vw, 120px) var(--g) clamp(48px, 6vw, 80px); }
+  .title { max-width: 17em; }
+  .form { display: grid; gap: 22px; max-width: 640px; margin-top: clamp(36px, 4vw, 56px); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .field { display: grid; gap: 4px; font-size: 13px; color: rgba(248, 247, 244, 0.6); }
+  input[type='text'], textarea {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(248, 247, 244, 0.3);
+    border-radius: 0;
+    background: transparent;
+    color: var(--off);
+    font: 400 16px/1.4 var(--font-text);
+    resize: vertical;
+    transition: border-color 0.3s;
+  }
+  input[type='text']:focus, textarea:focus { outline: none; border-bottom-color: var(--lav); }
+  ::placeholder { color: rgba(248, 247, 244, 0.35); }
+  fieldset { padding: 0; border: 0; }
+  legend { margin-bottom: 10px; padding: 0; font-size: 13px; color: rgba(248, 247, 244, 0.6); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid rgba(248, 247, 244, 0.28);
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .chip span:hover { border-color: var(--lav); }
+  .chip input:checked + span { background: var(--off); border-color: var(--off); color: var(--blue); }
+  .chip input:focus-visible + span { outline: 2px solid var(--lav); outline-offset: 2px; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .go small { font-size: 13px; color: rgba(248, 247, 244, 0.55); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 54px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--purple);
+    color: var(--off);
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn:hover { background: var(--lav); color: var(--blue); }
+  .channels { max-width: 640px; margin-top: clamp(40px, 5vw, 64px); }
+  .channels li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--line-light);
+    font-size: 15px;
+  }
+  .channels li:last-child { border-bottom: 1px solid var(--line-light); }
+  .channels li > span { font-size: 13px; color: rgba(248, 247, 244, 0.55); }
+  .channels li > a { font-weight: 600; overflow-wrap: anywhere; }
+  .channels li > a:hover { color: var(--lav); }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid rgba(248, 247, 244, 0.28);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.3s, color 0.3s;
+  }
+  .pill:hover { background: var(--off); color: var(--blue); }
+  .photo { min-height: 100%; }
+
+  @media (max-width: 760px) {
+    .contact { grid-template-columns: minmax(0, 1fr); }
+    .photo { min-height: 0; aspect-ratio: 4 / 5; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .channels li { grid-template-columns: minmax(0, 1fr) auto; }
+    .channels li > span { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,24 @@
+/* Tokens da marca Elevva (brand kit: cores e fontes oficiais). */
+:root {
+  /* Cores */
+  --blue: #0b0f2a;   /* Azul Profundo */
+  --purple: #7c3aed; /* Roxo Elevva */
+  --lav: #c9b6ff;    /* Lavanda */
+  --off: #f8f7f4;    /* Off White */
+  --ink: var(--blue);
+  --body: #3a3d55;
+  --mute: #6b6e86;
+  --line: rgba(11, 15, 42, 0.14);
+  --line-light: rgba(248, 247, 244, 0.18);
+
+  /* Tipografia */
+  --font-display: 'Outfit Variable', Outfit, system-ui, sans-serif;
+  --font-text: 'Manrope Variable', Manrope, system-ui, sans-serif;
+
+  /* Espaçamento e movimento */
+  --g: clamp(16px, 2vw, 28px); /* margem lateral e respiro entre colunas */
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}

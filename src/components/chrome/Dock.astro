@@ -1,0 +1,102 @@
+---
+/** Menu flutuante na base da tela. Mostra a seção atual e abre a lista de links. */
+import { contact, sections } from '@/data/site';
+---
+
+<div class="dock-wrap">
+  <nav class="dock" aria-label="Menu principal" data-dock>
+    <div class="panel">
+      <div class="panel-in">
+        <div class="body" id="dock-body">
+          <p>Menu</p>
+          <div class="links">{sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}</div>
+          <div class="soc">
+            <a href={contact.instagram.url} target="_blank" rel="noopener">Instagram</a>
+            <a href={contact.whatsapp.url} target="_blank" rel="noopener">WhatsApp</a>
+            <a href="#contato">E-mail</a>
+          </div>
+          <a class="cta" href={contact.whatsapp.urlWithMessage} target="_blank" rel="noopener">Chamar no WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+    <button class="bar" type="button" aria-expanded="false" aria-controls="dock-body" data-dock-toggle>
+      <span class="lab">Menu</span>
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="chip"><span data-dock-label>{sections[0].label}</span></span>
+    </button>
+  </nav>
+</div>
+
+<style>
+  .dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .dock {
+    width: min(300px, 100%);
+    border-radius: 24px;
+    background: rgba(11, 15, 42, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    color: var(--off);
+    box-shadow: 0 0 0 1px rgba(248, 247, 244, 0.08);
+    pointer-events: auto;
+  }
+  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+  .open .panel { grid-template-rows: 1fr; }
+  .panel-in { overflow: hidden; }
+  .body { padding: 20px 14px 8px; opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.5s var(--out); }
+  .open .body { opacity: 1; transform: none; transition-delay: 0.18s; }
+  .body p { margin: 0 0 6px 4px; font-size: 12.5px; color: rgba(248, 247, 244, 0.5); }
+  .links a {
+    display: block;
+    padding: 3px 4px;
+    font: 500 19px/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+    transition: color 0.3s, transform 0.4s var(--out);
+  }
+  .links a:hover { color: var(--lav); transform: translateX(4px); }
+  .soc { display: flex; gap: 16px; margin: 14px 0; padding: 14px 4px 0; border-top: 1px solid var(--line-light); font-size: 14px; font-weight: 600; }
+  .soc a:hover { color: var(--lav); }
+  .cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--off);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.3s;
+  }
+  .cta:hover { background: var(--lav); }
+  .bar { display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 7px 0 18px; }
+  .lab { font: 600 14px var(--font-text); }
+  .burger { display: grid; gap: 4px; margin-left: auto; }
+  .burger i { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform 0.4s var(--out); }
+  .open .burger i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .open .burger i:nth-child(2) { transform: scaleX(0); }
+  .open .burger i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--off);
+    color: var(--blue);
+    font: 600 13.5px var(--font-text);
+    overflow: hidden;
+  }
+  .chip span { display: block; }
+</style>

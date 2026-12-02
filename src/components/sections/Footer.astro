@@ -1,0 +1,58 @@
+---
+import Wordmark from '@/components/ui/Wordmark.astro';
+import { footer } from '@/data/content';
+import { contact, sections, site } from '@/data/site';
+---
+
+<footer id="rodape" class="foot" data-tone="dark">
+  <div class="grid">
+    <div class="about"><p class="tagline">{site.tagline}</p><p>{footer.about}</p></div>
+    <nav aria-label="Menu do rodapé"><p class="h">Menu</p>{sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}</nav>
+    <nav aria-label="Redes sociais">
+      <p class="h">Redes</p>
+      <a href={contact.instagram.url} target="_blank" rel="noopener">Instagram</a>
+      <a href={contact.whatsapp.url} target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+    <div class="reach">
+      <p class="h">Contato</p>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.whatsapp.url} target="_blank" rel="noopener">{contact.whatsapp.display}</a>
+      <a href={contact.instagram.url} target="_blank" rel="noopener">{contact.instagram.handle}</a>
+    </div>
+  </div>
+  <div class="mark" data-footer-mark><Wordmark id="footer" /></div>
+  <div class="bottom">
+    <span>© {site.year} {site.name}. {site.slogan}</span>
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<style>
+  .foot { padding: clamp(64px, 7vw, 110px) var(--g) 0; border-top: 1px solid var(--line-light); background: var(--blue); color: var(--off); }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.4fr);
+    gap: var(--g);
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+  .tagline { margin-bottom: 14px; font: 400 clamp(26px, 2.6vw, 40px)/1.05 var(--font-display); letter-spacing: -0.025em; }
+  .about p:last-child { max-width: 34ch; font-size: 15px; color: rgba(248, 247, 244, 0.7); }
+  .h { margin-bottom: 10px; font-size: 13px; color: rgba(248, 247, 244, 0.5); }
+  nav a, .reach a { display: block; width: fit-content; padding: 3px 0; color: rgba(248, 247, 244, 0.82); overflow-wrap: anywhere; transition: color 0.3s; }
+  nav a:hover, .reach a:hover { color: var(--lav); }
+  .mark { margin-bottom: 4px; }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 18px 0 calc(92px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-light);
+    font-size: 13px;
+    color: rgba(248, 247, 244, 0.55);
+  }
+  .bottom a:hover { color: var(--off); }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

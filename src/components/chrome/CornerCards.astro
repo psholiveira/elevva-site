@@ -1,0 +1,74 @@
+---
+/** Cartões flutuantes no canto: conversa no WhatsApp e o vídeo manifesto (some ao rolar). */
+import Icon from '@/components/ui/Icon.astro';
+import { contact } from '@/data/site';
+import { videos } from '@/data/media';
+
+const reel = videos.manifestoElevva;
+---
+
+<div class="corner" data-corner>
+  <a class="card cta" href={contact.whatsapp.urlWithMessage} target="_blank" rel="noopener">
+    <span class="cta-ic"><Icon name="chev" /></span>
+    <span><b>Vamos conversar</b><small>Fale com a gente no WhatsApp</small></span>
+    <span class="arr" aria-hidden="true">↗</span>
+  </a>
+  <button class="card reel" type="button" data-play={reel.src} data-cursor="Assistir" aria-label="Assistir ao manifesto da Elevva com som">
+    <video src={reel.src} poster={reel.poster} muted loop playsinline preload="metadata" data-autoplay></video>
+    <span class="reel-t"><b>Manifesto Elevva</b><small>Assista com som</small></span>
+    <span class="reel-p" aria-hidden="true">▶</span>
+  </button>
+</div>
+
+<style>
+  .corner { position: fixed; top: 52px; right: var(--g); z-index: 50; width: 300px; display: grid; gap: 8px; }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px 10px 10px;
+    border-radius: 12px;
+    background: rgba(11, 15, 42, 0.78);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: var(--off);
+    text-align: left;
+  }
+  b { display: block; font: 600 14px/1.2 var(--font-text); }
+  small { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(248, 247, 244, 0.62); }
+  .cta-ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(248, 247, 244, 0.28);
+  }
+  .cta-ic :global(svg) { width: 15px; height: 14px; --c1: var(--lav); --c2: var(--off); transition: transform 0.5s var(--out); }
+  .cta:hover .cta-ic :global(svg) { transform: translateY(-3px); }
+  .arr { margin-left: auto; transition: transform 0.4s var(--out); }
+  .cta:hover .arr { transform: translate(3px, -3px); }
+  .reel { position: relative; display: block; height: 150px; padding: 0; overflow: hidden; transition: height 0.7s var(--ease), opacity 0.5s; }
+  .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.4s, transform 1s var(--out); }
+  .reel:hover video { opacity: 0.9; transform: scale(1.04); }
+  .reel-t { position: absolute; left: 14px; bottom: 12px; }
+  .reel-p {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--off);
+    color: var(--blue);
+    font-size: 11px;
+  }
+  .compact .reel { height: 0; opacity: 0; pointer-events: none; }
+
+  @media (max-width: 1000px) { .reel { display: none; } }
+  @media (max-width: 760px) { .corner { display: none; } }
+</style>
