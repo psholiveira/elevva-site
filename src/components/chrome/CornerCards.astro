@@ -70,5 +70,9 @@ const reel = videos.manifestoElevva;
   .compact .reel { height: 0; opacity: 0; pointer-events: none; }
 
   @media (max-width: 1000px) { .reel { display: none; } }
-  @media (max-width: 760px) { .corner { display: none; } }
+  /* No celular o hero já tem o botão; o cartão só aparece depois que ele sai de cena. */
+  @media (max-width: 760px) {
+    .corner { top: 50px; width: min(300px, calc(100% - var(--g) * 2)); opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity 0.4s, transform 0.5s var(--out); }
+    .corner.compact { opacity: 1; transform: none; pointer-events: auto; }
+  }
 </style>
