@@ -121,10 +121,10 @@ export const works = {
       media: videos.depoimentoCasal,
     },
     {
-      title: 'Conteúdo para médicos',
+      title: 'Conteúdo para profissionais',
       tags: 'Autoridade, Vídeo, Legendas',
       year: 2026,
-      description: 'Gravação no consultório, com histórias reais da rotina e legendas para assistir até sem som.',
+      description: 'Gravação no seu ambiente de trabalho, com histórias reais da rotina e legendas para assistir até sem som.',
       media: videos.videoConsultorio,
     },
     {
