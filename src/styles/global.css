@@ -23,7 +23,8 @@ ul { list-style: none; padding: 0; }
 /* Lenis (rolagem suave) */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Sem overflow: hidden no .lenis-stopped: o Lenis parado já bloqueia roda e toque,
+   e esconder a barra de rolagem fazia a página pular 15px no desktop ao abrir o modal. */
 
 /* Utilitários de layout e texto, usados por várias seções */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

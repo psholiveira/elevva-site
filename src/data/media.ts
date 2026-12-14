@@ -77,4 +77,25 @@ export const videos = {
     alt: 'Vídeo de apresentação da marca Elevva',
     hasSound: true,
   },
+  bastidoresGravacao: {
+    kind: 'video',
+    src: '/media/bastidores-gravacao.mp4',
+    poster: '/media/bastidores-gravacao.jpg',
+    alt: 'Bastidores de uma gravação, com a equipe ajustando celular, tripé e luz',
+    hasSound: true,
+  },
+  depoimentoCasal: {
+    kind: 'video',
+    src: '/media/depoimento-casal.mp4',
+    poster: '/media/depoimento-casal.jpg',
+    alt: 'Casal sentado em poltronas verdes contando sua história, ao lado de uma árvore de Natal',
+    hasSound: true,
+  },
+  videoConsultorio: {
+    kind: 'video',
+    src: '/media/video-consultorio.mp4',
+    poster: '/media/video-consultorio.jpg',
+    alt: 'Médico falando para a câmera em seu consultório, com a cidade ao fundo e legendas na tela',
+    hasSound: true,
+  },
 } satisfies Record<string, Video>;

@@ -113,6 +113,27 @@ export const works = {
       description: 'Campanhas acompanhadas de perto, com os números certos num painel que qualquer pessoa entende.',
       media: photos.painelTrafego,
     },
+    {
+      title: 'Depoimento de clientes',
+      tags: 'Roteiro, Gravação, Legendas',
+      year: 2026,
+      description: 'Quem viveu a história conta com as próprias palavras, num cenário montado para a ocasião.',
+      media: videos.depoimentoCasal,
+    },
+    {
+      title: 'Conteúdo para médicos',
+      tags: 'Autoridade, Vídeo, Legendas',
+      year: 2026,
+      description: 'Gravação no consultório, com histórias reais da rotina e legendas para assistir até sem som.',
+      media: videos.videoConsultorio,
+    },
+    {
+      title: 'Bastidores de gravação',
+      tags: 'Produção, Bastidores',
+      year: 2026,
+      description: 'Por trás da câmera: luz, tripé, celular e a equipe ajustando cada detalhe antes do take.',
+      media: videos.bastidoresGravacao,
+    },
   ] satisfies Work[],
 };
 
