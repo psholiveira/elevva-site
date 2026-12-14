@@ -1,5 +1,5 @@
 ---
-/** Grade de trabalhos 50/50, alternando o lado da mídia a cada linha. */
+/** Carrossel de trabalhos: cartões lado a lado, com setas e rolagem nativa (scroll-snap). */
 import Media from '@/components/ui/Media.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { works } from '@/data/content';
@@ -11,30 +11,33 @@ import { contact } from '@/data/site';
     <div><Tag>Trabalhos</Tag><h2 class="big" data-reveal>{works.title}</h2></div>
     <p class="lead" data-rise>{works.lead}</p>
   </div>
-  <div>
+  <div class="gallery" role="region" aria-label="Trabalhos" aria-roledescription="carrossel">
+    <button class="arrow prev" type="button" aria-label="Trabalhos anteriores" data-dir="-1" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <ul class="track">
     {
       works.items.map((w) => {
         const withSound = w.media.kind === 'video' && w.media.hasSound;
         return (
-          <article class="work">
-            <Media item={w.media} class="work-media" openable />
-            <div class="info">
-              <p class="year">{w.year}</p>
-              <div>
-                <h3>{w.title}</h3>
-                <p class="tags">{w.tags}</p>
-                <p class="desc">{w.description}</p>
-                {withSound && (
-                  <button class="play" type="button" data-play={w.media.kind === 'video' ? w.media.src : undefined}>
-                    <i>▶</i>Assistir com som
-                  </button>
-                )}
-              </div>
-            </div>
-          </article>
+          <li class="work">
+            <Media item={w.media} class="work-media" openable sizes="(max-width: 600px) 85vw, (max-width: 1000px) 50vw, 33vw" />
+            <p class="meta"><span>{w.tags}</span><span>{w.year}</span></p>
+            <h3>{w.title}</h3>
+            <p class="desc">{w.description}</p>
+            {withSound && (
+              <button class="play" type="button" data-play={w.media.kind === 'video' ? w.media.src : undefined}>
+                <i>▶</i>Assistir com som
+              </button>
+            )}
+          </li>
         );
       })
     }
+    </ul>
+    <button class="arrow next" type="button" aria-label="Próximos trabalhos" data-dir="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
   </div>
   <a class="more" href={contact.instagram.url} target="_blank" rel="noopener"><span>Veja mais no Instagram</span><span aria-hidden="true">↗</span></a>
 </section>
@@ -42,15 +45,46 @@ import { contact } from '@/data/site';
 <style>
   .works { padding-top: clamp(40px, 4vw, 70px); }
   .head { padding: 0 var(--g); }
-  .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-media { aspect-ratio: 1 / 1.02; }
-  .work:nth-child(even) .work-media { order: 2; }
-  .info { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: var(--g); }
-  .work:nth-child(even) .info { align-items: flex-end; text-align: right; }
-  .year { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
-  h3 { font: 500 clamp(19px, 1.7vw, 26px)/1.2 var(--font-display); letter-spacing: -0.015em; }
-  .tags { margin-top: 2px; font-size: 14px; color: var(--mute); }
-  .desc { max-width: 38ch; margin-top: 14px; font-size: 15px; color: var(--body); }
+  /* --per: cartões visíveis; --card: largura de cada um (cqw = largura da galeria). */
+  .gallery { --per: 3; --gap: clamp(14px, 1.6vw, 24px); --card: calc((100cqw - 2 * var(--g) - (var(--per) - 1) * var(--gap)) / var(--per)); position: relative; container-type: inline-size; margin-top: clamp(28px, 3vw, 48px); }
+  .track {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 var(--g) clamp(40px, 4vw, 64px);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--g);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .work { flex: 0 0 var(--card); min-width: 0; scroll-snap-align: start; }
+  .work-media { aspect-ratio: 4 / 5; border-radius: 18px; }
+  .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  h3 { margin-top: 6px; font: 500 clamp(19px, 1.5vw, 24px)/1.2 var(--font-display); letter-spacing: -0.015em; }
+  .desc { max-width: 38ch; margin-top: 10px; font-size: 15px; color: var(--body); }
+  .arrow {
+    position: absolute;
+    top: calc(var(--card) * 0.625);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgba(11, 15, 42, 0.16);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s, background 0.3s, color 0.3s;
+  }
+  .arrow.prev { left: var(--g); }
+  .arrow.next { left: calc(100% - var(--g)); }
+  .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow:hover { background: var(--purple); color: var(--off); }
+  .arrow:disabled { opacity: 0; pointer-events: none; }
   .play {
     display: inline-flex;
     align-items: center;
@@ -93,10 +127,31 @@ import { contact } from '@/data/site';
   .more span:last-child { transition: transform 0.5s var(--out); }
   .more:hover span:last-child { transform: translate(6px, -6px); }
 
-  @media (max-width: 760px) {
-    .work { grid-template-columns: minmax(0, 1fr); }
-    .work-media, .work:nth-child(even) .work-media { order: 0; aspect-ratio: 4 / 5; }
-    .info { gap: 10px; padding: 18px var(--g) 48px; }
-    .work:nth-child(even) .info { align-items: flex-start; text-align: left; }
+  @media (min-width: 1500px) { .gallery { --per: 4; } }
+  @media (max-width: 1000px) { .gallery { --per: 2; } }
+  /* Celular: um cartão e a ponta do próximo; arrasta com o dedo, sem setas. */
+  @media (max-width: 600px) {
+    .gallery { --per: 1.15; }
+    .arrow { display: none; }
   }
 </style>
+
+<script>
+  import { reducedMotion } from '@/scripts/lib/dom';
+
+  // Setas rolam uma "página" de cartões e somem nas pontas.
+  document.querySelectorAll<HTMLElement>('.works .gallery').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.track')!;
+    const [prev, next] = gallery.querySelectorAll<HTMLButtonElement>('.arrow');
+    const update = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    for (const btn of [prev, next]) {
+      btn.addEventListener('click', () => track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.9, behavior: reducedMotion ? 'auto' : 'smooth' }));
+    }
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+</script>
