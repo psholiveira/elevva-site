@@ -7,7 +7,7 @@ function heroParallax() {
   const scrollTrigger = { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true };
   gsap.to('[data-hero-film]', { yPercent: 22, ease: 'none', scrollTrigger });
   gsap.to('[data-hero-title]', { yPercent: -30, ease: 'none', scrollTrigger });
-  gsap.to('[data-hero-meta], [data-hero-cta]', { yPercent: -120, opacity: 0, ease: 'none', scrollTrigger });
+  gsap.to('[data-hero-meta]', { yPercent: -120, opacity: 0, ease: 'none', scrollTrigger });
 }
 
 /** [data-words]: o texto acende palavra por palavra conforme a rolagem. */

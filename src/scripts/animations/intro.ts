@@ -36,8 +36,7 @@ export function playIntro() {
     .from('[data-hero-title] [data-wm-letter]', { y: 900, duration: 1.3, stagger: 0.06 }, 'reveal+=0.45')
     .from('[data-hero-title] [data-wm-chevron]', { y: 900, duration: 1.2, stagger: 0.12 }, '<.35')
     .from('[data-hero-line]', { yPercent: 110, duration: 1, stagger: 0.06, ease: 'power3.out' }, '<')
-    .from('[data-hero-cta]', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out' }, '<.3')
-    .from('[data-corner] > *, [data-dock]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '<.1')
+    .from('[data-corner] > *, [data-dock]', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '<.4')
     // Esconde a tela de carregamento de vez ao final.
     .set(loader, { display: 'none' });
 }
